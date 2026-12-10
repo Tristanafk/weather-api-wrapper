@@ -1,17 +1,22 @@
+
 const express = require('express');
 const weatherRoutes = require('./routes/weatherRoutes');
 const rateLimiter = require('./middleware/rateLimiter');
 
 const app = express();
 
-// Pasang Rate Limiter sebagai layer pertama
-app.use(rateLimiter);
+// Percayai reverse proxy pertama (wajib untuk akurasi rate limiter di cloud PaaS)
+app.set('trust proxy', 1);
 
 app.use(express.json());
 
-// Endpoint Utama
+// Pasang Rate Limiter secara global
+app.use(rateLimiter);
+
 app.get('/', (req, res) => {
-  res.status(200).json({ message: 'Weather API is running' });
+  res.status(200).json({
+    message: "Weather API is running"
+  });
 });
 
 app.use('/weather', weatherRoutes);
