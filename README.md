@@ -55,6 +55,11 @@ CACHE_TTL=43200
 npm start
 ```
 
+## Live Deployment
+- **Base URL:** https://weather-api-wrapper-nu.vercel.app
+- **Health Check:** https://weather-api-wrapper-nu.vercel.app/health
+- **Sample Weather Endpoint:** https://weather-api-wrapper-nu.vercel.app/weather/Jakarta
+
 ## Dokumentasi Endpoint API
 
 ### 1. Health Check
